@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate skills and manifests
+        run: python3 scripts/validate.py
+      - name: Test cir helper against the vendored examples
+        run: |
+          pip install pyyaml 'jsonschema>=4' cvss
+          E=skills/cir/references/examples
+          for f in $E/*.yml; do python3 skills/cir/scripts/cir.py validate "$f" --parents "$E"; done
+          python3 skills/cir/scripts/cir.py score $E/CIR-2021-GRP-0003.yml --parents $E --json \
+            | python3 -c "import json,sys;s=json.load(sys.stdin)['org_risk'];assert (s['value'],s['level'])==(7.5,'high'),s"
+          python3 skills/cir/scripts/cir.py score $E/CIR-2026-LAB-0012.yml --json \
+            | python3 -c "import json,sys;s=json.load(sys.stdin);assert s['org_risk']['value']==7.5 and s['public_priority']['level']=='medium',s"
+      - name: Smoke test baselines client
+        run: |
+          python3 skills/cirsec-baselines/scripts/baselines.py standards
+          python3 skills/cirsec-baselines/scripts/baselines.py search ssh --standard debian --limit 3

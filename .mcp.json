@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cir": {
+      "type": "http",
+      "url": "https://cirsec.org/mcp"
+    },
+    "cirsec-baselines": {
+      "type": "http",
+      "url": "https://baselines.cirsec.org/mcp"
+    }
+  }
+}
