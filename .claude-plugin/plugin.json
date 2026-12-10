@@ -1,7 +1,7 @@
 {
   "name": "cirsec-skills",
   "description": "Open Agent Skills by CIRSEC: hardening, security operations and threat intel workflows.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "CIRSEC",
     "url": "https://github.com/cirsec"

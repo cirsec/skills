@@ -1,7 +1,7 @@
 # Internal record extending a public one (fictional organization).
-# core and threat_intel are inherited from the parent (meta.based_on).
+# core and threat_intel are inherited from the parent (meta.based_on), itself built on the CVE mirror.
 # Exported to the group CERT, the TLP filter keeps posture (AMBER) and drops context (RED).
-cir_version: "0.5"
+cir_version: "1.0.0"
 
 meta:
   id: CIR-2021-GRP-0003
@@ -108,7 +108,7 @@ context:
   score:
     value: 7.5
     level: high
-    method: cir-risk/0.1
+    method: cir-risk/1.0
 
   notes:
     - date: 2021-12-12

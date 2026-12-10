@@ -24,6 +24,6 @@ claude plugin install cirsec-skills@cirsec
 
 ## Vendored specs
 
-`skills/cir/references/` vendors the CIR spec, schema, template, authorities and examples. When cirsec.org ships a new `cir_version`, run `./scripts/sync-cir.sh`, review the diff, then update `skills/cir/SKILL.md` and `skills/cir/scripts/cir.py` (constant `SPEC_VERSION` and any changed rule).
+`skills/cir/references/` vendors the CIR spec, schema, template, authorities, examples and scoring test vectors from github.com/cirsec/spec. When a new `cir_version` ships, run `./scripts/sync-cir.sh`, review the diff, then update `skills/cir/SKILL.md` and `skills/cir/scripts/cir.py` (constants `SPEC_VERSION` and `METHOD`, and any changed rule), then run `python3 skills/cir/scripts/cir.py vectors`.
 
 `skills/cirsec-baselines/references/examples/` vendors two templates and two annotated controls from github.com/cirsec/baselines. Refresh with `./scripts/sync-baselines.sh`. Everything else in that skill is read live (MCP server or `scripts/baselines.py`).

@@ -1,19 +1,22 @@
-# CIR - Cyber Issue Record template (draft v0.5)
-# Full template with every field. Remove or leave empty what you don't use.
+# CIR - Cyber Issue Record template (1.0.0)
+# Full template with every field. Remove what you don't use: an empty string or a null is not valid.
+# Objects are closed: your own data goes in x_ keys (x_<org>_<name>), anywhere but posture and the root.
 # Each layer has its own TLP: export to an audience = drop the layers it can't see.
 
-cir_version: "0.5"
+cir_version: "1.0.0"
 
 # --- META: identity and lifecycle of the record ---
 meta:
   id: ""                # CIR-YYYY-CODE-NNNN, CODE starting with 0 = authority, 1 = mirror (e.g. 1CVE), else internal
-  revision: 1           # integer, bump on every update
+  revision: 1           # integer, bump on every update (always 1 for a mirror)
   title: ""
   status: ""            # draft | published | rejected | withdrawn
   created: ""           # YYYY-MM-DD
   updated: ""           # YYYY-MM-DD
-  tlp: ""               # ceiling: no layer can be less restrictive than this
+  tlp: ""               # required: TLP of meta itself, and minimum for every layer
   based_on: ""          # parent CIR id, when this record extends another one
+  superseded_by: ""     # CIR id that replaces this record (duplicate, merge)
+  language: ""          # BCP 47 tag of the free text, e.g. fr; English when absent
   aliases: []           # slugs, e.g. argoapp-upload-rce
   authors:
     - name: ""
@@ -21,6 +24,7 @@ meta:
       org: ""
   history:
     - date: ""
+      revision:         # the revision this entry describes
       author: ""
       change: ""
 
@@ -31,7 +35,7 @@ core:
   details: ""             # markdown
   disclosed: ""           # YYYY-MM-DD, public disclosure (or internal report date)
   identifiers:            # external IDs designating this issue
-    - type: ""            # cve | ghsa | osv | vendor | internal | other
+    - type: ""            # cve | ghsa | osv | euvd | vendor | internal | other
       id: ""
   references:
     - type: ""            # advisory | fix | report | article | package | web | other
@@ -40,27 +44,31 @@ core:
     - product:
         vendor: ""
         name: ""
-        purl: ""
-        cpe: ""
+        purl: ""          # required with an ecosystem range
+        cpe: ""           # cpe:2.3:...
       ranges:
-        - type: ""        # semver | ecosystem | git
+        - type: ""        # semver | ecosystem | git | custom
           repo: ""        # required when type = git
           events:         # ordered: introduced / fixed / last_affected
             - introduced: ""
             - fixed: ""
+            - last_affected: ""   # instead of fixed, when the last affected version is known
       versions: []        # explicit versions, when no range applies
   weaknesses: []          # CWE-xx
   severity:
-    - type: ""            # cvss_v3.1 | cvss_v4.0
+    - type: ""            # cvss_v2.0 | cvss_v3.0 | cvss_v3.1 | cvss_v4.0
       vector: ""
-      score:              # must match the vector
-      source: ""          # nvd | vendor | issuer
+      score:              # base score, must match the vector
+      source: ""          # nvd | vendor | cisa | issuer | other
   remediations:
-    - type: ""            # upgrade | patch | config | workaround | none
+    - type: ""            # upgrade | patch | config | workaround
       description: ""
-      status: ""          # available | planned | none
+      status: ""          # available | planned | none | wont_fix
       date: ""            # YYYY-MM-DD
       reference: ""       # URL
+  credits:                # who found, reported or analyzed it (not the authors of the record)
+    - name: ""
+      type: ""            # finder | reporter | analyst | coordinator | remediation_developer | other
 
 # --- LAYER 2, THREAT INTEL: who exploits it, how, since when ---
 # Everything is dated and sourced. Entities are references, not descriptions.
@@ -69,7 +77,7 @@ threat_intel:
   updated: ""               # YYYY-MM-DD, freshness of this layer; also the snapshot date of signals
   exploitation:
     maturity: ""            # none | poc | functional | weaponized
-    in_the_wild: ""         # true | false | unknown
+    in_the_wild:            # true | false; leave it out when unknown
     first_seen: ""          # YYYY-MM-DD, first observed exploitation
     exploits:
       - type: ""            # poc | module | template | kit | writeup
@@ -79,7 +87,7 @@ threat_intel:
   priority:                 # public priority, computed (see SPEC.md, Scoring)
     value:                  # 0-10
     level: ""               # low | medium | high | critical
-    method: "cir-risk/0.1"
+    method: "cir-risk/1.0"
   signals:                  # snapshots of external feeds, as of threat_intel.updated
     kev:
       listed:               # true | false
@@ -93,7 +101,7 @@ threat_intel:
         - type: ""          # mitre | mlab | misp | malpedia | other
           id: ""
       name: ""
-      confidence: ""        # low | medium | high | critical
+      confidence: ""        # low | medium | high | confirmed
       first_seen: ""
       sources: []           # ids from sources[]
   malware:
@@ -101,17 +109,20 @@ threat_intel:
       name: ""
       family_type: ""       # ransomware | botnet | miner | rat | loader | webshell | other
       confidence: ""
+      first_seen: ""
       sources: []
   campaigns:
     - refs: []
       name: ""
       confidence: ""
+      first_seen: ""
       sources: []
   attack:                   # technique/tactic pairs
     - technique: ""         # Txxxx(.xxx)
       tactic: ""            # TA00xx
   targeting:
-    sectors: []             # all | finance | health | energy | government | ...
+    sectors: []             # all | finance | health | energy | government | telecom | education |
+                            # manufacturing | retail | transport | defense | technology | other
     regions: []             # ISO 3166-1 alpha-2
   iocs:                     # inline, small volume (~50 max recommended)
     - type: ""              # ip | domain | url | sha256 | sha1 | md5 | pattern | other
@@ -186,6 +197,8 @@ context:
   tlp: RED
   updated: ""                 # YYYY-MM-DD
   org: ""
+  detected_on: ""             # YYYY-MM-DD, when the org learned it is concerned
+  detected_by: ""             # scanner | pentest | bug_bounty | audit | vendor | cert | incident | other
   assets:                     # key assets, inline
     - ref: ""                 # CMDB ID
       name: ""
@@ -196,7 +209,9 @@ context:
       criticality: ""         # low | medium | high | critical
       data_classification: "" # public | internal | confidential | secret
       owner: ""
-      state: ""               # affected | mitigated | fixed | not_affected
+      state: ""               # affected | mitigated | fixed | not_affected | under_investigation
+      justification: ""       # only when not_affected, same values as posture.status.justification
+      fixed_on: ""            # YYYY-MM-DD
   asset_selectors:            # large volume: query against the source of truth
     - source: ""              # cmdb | edr | scanner | cloud | other
       query: ""
@@ -210,27 +225,31 @@ context:
     availability: ""
     services: []              # impacted business processes
     data_at_risk: []          # personal | financial | health | credentials | ip | other
-    regulatory: []            # gdpr | nis2 | dora | pci_dss | hds | other
+    regulatory: []            # gdpr | nis2 | dora | cra | pci_dss | hds | hipaa | sox | iso27001 | other
   decision:
-    action: ""                # fix | mitigate | accept | transfer | monitor | false_positive
+    action: ""                # fix | mitigate | accept | transfer | monitor
     justification: ""
-    decided_by: ""
-    decided_on: ""            # YYYY-MM-DD
+    decided_by: ""            # required for accept | transfer
+    decided_on: ""            # YYYY-MM-DD, required for accept | transfer
     review_on: ""             # YYYY-MM-DD, required for accept | transfer | monitor
     approved_by: ""
   remediation:
     owner: ""                 # team
     assignee: ""
     sla: ""                   # internal SLA class, e.g. P1-7d
+    opened_on: ""             # YYYY-MM-DD
     due: ""                   # YYYY-MM-DD
     status: ""                # open | in_progress | resolved | verified | reopened
     tickets:
       - system: ""            # jira | plane | servicenow | gitlab | github | other
         id: ""
         url: ""
-    verified_on: ""
+    resolved_on: ""           # required when resolved | verified
+    verified_on: ""           # required when verified
     verified_by: ""
     verification_method: ""   # rescan | pentest | manual | other
+    reopened_on: ""           # YYYY-MM-DD
+    reopen_count:             # integer
   communication:              # who was informed, when, how
     - audience: ""            # soc | it_ops | dev | ciso | management | legal | dpo |
                               # business | cert | vendor | regulator
@@ -240,7 +259,7 @@ context:
   score:                      # org risk, computed (see SPEC.md, Scoring)
     value:                    # 0-10
     level: ""                 # none | low | medium | high | critical
-    method: "cir-risk/0.1"
+    method: "cir-risk/1.0"
   notes:
     - date: ""
       author: ""

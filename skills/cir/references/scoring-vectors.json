@@ -1,0 +1,249 @@
+{
+  "method": "cir-risk/1.0",
+  "about": "Test vectors of SPEC.md#scoring. `in` holds the retained CVSS score (null: no severity), the bucket of each input, context.exploitation.status == confirmed, and signals.kev.listed == true. `override` names the single override applied, or null.",
+  "vectors": [
+    {
+      "name": "CIR-2021-00-0001, public only",
+      "in": { "cvss": 10.0, "exploitation": "active", "exposure": "unknown", "impact": "unknown", "confirmed": false, "kev_listed": true },
+      "out": {
+        "points": { "severity": 3, "exploitation": 3, "exposure": 3, "impact": 3 },
+        "priority": { "points": 6, "value": 10.0, "level": "critical" },
+        "risk": { "points": 12, "value": 10.0, "level": "critical", "override": null }
+      }
+    },
+    {
+      "name": "CIR-2021-GRP-0003",
+      "in": { "cvss": 10.0, "exploitation": "active", "exposure": "contained", "impact": "critical", "confirmed": false, "kev_listed": true },
+      "out": {
+        "points": { "severity": 3, "exploitation": 3, "exposure": 0, "impact": 3 },
+        "priority": { "points": 6, "value": 10.0, "level": "critical" },
+        "risk": { "points": 9, "value": 7.5, "level": "high", "override": null }
+      }
+    },
+    {
+      "name": "CIR-2026-LAB-0012",
+      "in": { "cvss": 6.5, "exploitation": "unknown", "exposure": "unknown", "impact": "unknown", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 1, "exploitation": 2, "exposure": 3, "impact": 3 },
+        "priority": { "points": 3, "value": 5.0, "level": "medium" },
+        "risk": { "points": 9, "value": 7.5, "level": "high", "override": null }
+      }
+    },
+    {
+      "name": "no severity is the worst case",
+      "in": { "cvss": null, "exploitation": "none", "exposure": "open", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 3, "exploitation": 0, "exposure": 3, "impact": 0 },
+        "priority": { "points": 3, "value": 5.0, "level": "medium" },
+        "risk": { "points": 6, "value": 5.0, "level": "medium", "override": null }
+      }
+    },
+    {
+      "name": "severity threshold 9.0",
+      "in": { "cvss": 9.0, "exploitation": "none", "exposure": "contained", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 3, "exploitation": 0, "exposure": 0, "impact": 0 },
+        "priority": { "points": 3, "value": 5.0, "level": "medium" },
+        "risk": { "points": 3, "value": 2.5, "level": "low", "override": null }
+      }
+    },
+    {
+      "name": "severity threshold 8.9",
+      "in": { "cvss": 8.9, "exploitation": "none", "exposure": "contained", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 2, "exploitation": 0, "exposure": 0, "impact": 0 },
+        "priority": { "points": 2, "value": 3.3, "level": "medium" },
+        "risk": { "points": 2, "value": 1.7, "level": "low", "override": null }
+      }
+    },
+    {
+      "name": "severity threshold 7.0",
+      "in": { "cvss": 7.0, "exploitation": "none", "exposure": "contained", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 2, "exploitation": 0, "exposure": 0, "impact": 0 },
+        "priority": { "points": 2, "value": 3.3, "level": "medium" },
+        "risk": { "points": 2, "value": 1.7, "level": "low", "override": null }
+      }
+    },
+    {
+      "name": "severity threshold 4.0",
+      "in": { "cvss": 4.0, "exploitation": "none", "exposure": "contained", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 1, "exploitation": 0, "exposure": 0, "impact": 0 },
+        "priority": { "points": 1, "value": 1.7, "level": "low" },
+        "risk": { "points": 1, "value": 0.8, "level": "low", "override": null }
+      }
+    },
+    {
+      "name": "severity threshold 3.9",
+      "in": { "cvss": 3.9, "exploitation": "none", "exposure": "contained", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 0, "exploitation": 0, "exposure": 0, "impact": 0 },
+        "priority": { "points": 0, "value": 0.0, "level": "low" },
+        "risk": { "points": 0, "value": 0.0, "level": "low", "override": null }
+      }
+    },
+    {
+      "name": "silent threat_intel layer is unknown, not none",
+      "in": { "cvss": 3.0, "exploitation": "unknown", "exposure": "contained", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 0, "exploitation": 2, "exposure": 0, "impact": 0 },
+        "priority": { "points": 2, "value": 3.3, "level": "medium" },
+        "risk": { "points": 2, "value": 1.7, "level": "low", "override": null }
+      }
+    },
+    {
+      "name": "stated none",
+      "in": { "cvss": 3.0, "exploitation": "none", "exposure": "contained", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 0, "exploitation": 0, "exposure": 0, "impact": 0 },
+        "priority": { "points": 0, "value": 0.0, "level": "low" },
+        "risk": { "points": 0, "value": 0.0, "level": "low", "override": null }
+      }
+    },
+    {
+      "name": "public exploit",
+      "in": { "cvss": 3.0, "exploitation": "public", "exposure": "contained", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 0, "exploitation": 2, "exposure": 0, "impact": 0 },
+        "priority": { "points": 2, "value": 3.3, "level": "medium" },
+        "risk": { "points": 2, "value": 1.7, "level": "low", "override": null }
+      }
+    },
+    {
+      "name": "risk 3 points: low",
+      "in": { "cvss": 3.0, "exploitation": "none", "exposure": "open", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 0, "exploitation": 0, "exposure": 3, "impact": 0 },
+        "priority": { "points": 0, "value": 0.0, "level": "low" },
+        "risk": { "points": 3, "value": 2.5, "level": "low", "override": null }
+      }
+    },
+    {
+      "name": "risk 4 points: medium",
+      "in": { "cvss": 3.0, "exploitation": "none", "exposure": "open", "impact": "medium", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 0, "exploitation": 0, "exposure": 3, "impact": 1 },
+        "priority": { "points": 0, "value": 0.0, "level": "low" },
+        "risk": { "points": 4, "value": 3.3, "level": "medium", "override": null }
+      }
+    },
+    {
+      "name": "risk 6 points: medium",
+      "in": { "cvss": 5.0, "exploitation": "public", "exposure": "open", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 1, "exploitation": 2, "exposure": 3, "impact": 0 },
+        "priority": { "points": 3, "value": 5.0, "level": "medium" },
+        "risk": { "points": 6, "value": 5.0, "level": "medium", "override": null }
+      }
+    },
+    {
+      "name": "risk 7 points: high",
+      "in": { "cvss": 5.0, "exploitation": "public", "exposure": "open", "impact": "medium", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 1, "exploitation": 2, "exposure": 3, "impact": 1 },
+        "priority": { "points": 3, "value": 5.0, "level": "medium" },
+        "risk": { "points": 7, "value": 5.8, "level": "high", "override": null }
+      }
+    },
+    {
+      "name": "risk 9 points: high",
+      "in": { "cvss": 9.8, "exploitation": "active", "exposure": "open", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 3, "exploitation": 3, "exposure": 3, "impact": 0 },
+        "priority": { "points": 6, "value": 10.0, "level": "critical" },
+        "risk": { "points": 9, "value": 7.5, "level": "high", "override": null }
+      }
+    },
+    {
+      "name": "risk 10 points: critical",
+      "in": { "cvss": 9.8, "exploitation": "active", "exposure": "open", "impact": "medium", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 3, "exploitation": 3, "exposure": 3, "impact": 1 },
+        "priority": { "points": 6, "value": 10.0, "level": "critical" },
+        "risk": { "points": 10, "value": 8.3, "level": "critical", "override": null }
+      }
+    },
+    {
+      "name": "priority 1 point: low",
+      "in": { "cvss": 5.0, "exploitation": "none", "exposure": "unknown", "impact": "unknown", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 1, "exploitation": 0, "exposure": 3, "impact": 3 },
+        "priority": { "points": 1, "value": 1.7, "level": "low" },
+        "risk": { "points": 7, "value": 5.8, "level": "high", "override": null }
+      }
+    },
+    {
+      "name": "priority 4 points: high",
+      "in": { "cvss": 7.5, "exploitation": "public", "exposure": "unknown", "impact": "unknown", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 2, "exploitation": 2, "exposure": 3, "impact": 3 },
+        "priority": { "points": 4, "value": 6.7, "level": "high" },
+        "risk": { "points": 10, "value": 8.3, "level": "critical", "override": null }
+      }
+    },
+    {
+      "name": "priority 5 points: critical",
+      "in": { "cvss": 9.8, "exploitation": "public", "exposure": "unknown", "impact": "unknown", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 3, "exploitation": 2, "exposure": 3, "impact": 3 },
+        "priority": { "points": 5, "value": 8.3, "level": "critical" },
+        "risk": { "points": 11, "value": 9.2, "level": "critical", "override": null }
+      }
+    },
+    {
+      "name": "override: exposure none",
+      "in": { "cvss": 9.8, "exploitation": "active", "exposure": "none", "impact": "critical", "confirmed": false, "kev_listed": true },
+      "out": {
+        "points": { "severity": 3, "exploitation": 3, "exposure": 0, "impact": 3 },
+        "priority": { "points": 6, "value": 10.0, "level": "critical" },
+        "risk": { "points": 9, "value": 0.0, "level": "none", "override": "exposure_none" }
+      }
+    },
+    {
+      "name": "override: confirmed, value from the points",
+      "in": { "cvss": 3.0, "exploitation": "none", "exposure": "contained", "impact": "low", "confirmed": true, "kev_listed": false },
+      "out": {
+        "points": { "severity": 0, "exploitation": 0, "exposure": 0, "impact": 0 },
+        "priority": { "points": 0, "value": 0.0, "level": "low" },
+        "risk": { "points": 0, "value": 0.0, "level": "critical", "override": "confirmed" }
+      }
+    },
+    {
+      "name": "override: confirmed wins over exposure none",
+      "in": { "cvss": 9.8, "exploitation": "active", "exposure": "none", "impact": "critical", "confirmed": true, "kev_listed": true },
+      "out": {
+        "points": { "severity": 3, "exploitation": 3, "exposure": 0, "impact": 3 },
+        "priority": { "points": 6, "value": 10.0, "level": "critical" },
+        "risk": { "points": 9, "value": 7.5, "level": "critical", "override": "confirmed" }
+      }
+    },
+    {
+      "name": "override: KEV and open floors at high",
+      "in": { "cvss": 3.0, "exploitation": "active", "exposure": "open", "impact": "low", "confirmed": false, "kev_listed": true },
+      "out": {
+        "points": { "severity": 0, "exploitation": 3, "exposure": 3, "impact": 0 },
+        "priority": { "points": 3, "value": 5.0, "level": "medium" },
+        "risk": { "points": 6, "value": 5.0, "level": "high", "override": "kev_open" }
+      }
+    },
+    {
+      "name": "in the wild without KEV: no floor",
+      "in": { "cvss": 3.0, "exploitation": "active", "exposure": "open", "impact": "low", "confirmed": false, "kev_listed": false },
+      "out": {
+        "points": { "severity": 0, "exploitation": 3, "exposure": 3, "impact": 0 },
+        "priority": { "points": 3, "value": 5.0, "level": "medium" },
+        "risk": { "points": 6, "value": 5.0, "level": "medium", "override": null }
+      }
+    },
+    {
+      "name": "KEV and controlled: no floor",
+      "in": { "cvss": 3.0, "exploitation": "active", "exposure": "controlled", "impact": "low", "confirmed": false, "kev_listed": true },
+      "out": {
+        "points": { "severity": 0, "exploitation": 3, "exposure": 2, "impact": 0 },
+        "priority": { "points": 3, "value": 5.0, "level": "medium" },
+        "risk": { "points": 5, "value": 4.2, "level": "medium", "override": null }
+      }
+    }
+  ]
+}

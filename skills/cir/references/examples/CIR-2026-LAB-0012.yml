@@ -1,5 +1,5 @@
 # Internal issue: pentest finding, no CVE (fictional organization)
-cir_version: "0.5"
+cir_version: "1.0.0"
 
 meta:
   id: CIR-2026-LAB-0012

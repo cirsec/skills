@@ -1,5 +1,6 @@
-# Public vulnerability: Log4Shell (CVE-2021-44228)
-cir_version: "0.5"
+# Public vulnerability: Log4Shell (CVE-2021-44228), written by the root authority on top of the
+# CVE mirror (meta.based_on). It has its own core and threat_intel, so it inherits nothing.
+cir_version: "1.0.0"
 
 meta:
   id: CIR-2021-00-0001
@@ -9,6 +10,7 @@ meta:
   created: 2026-10-12
   updated: 2026-10-12
   tlp: CLEAR
+  based_on: CIR-2021-1CVE-44228
   aliases: [log4shell]
 
 core:
@@ -80,7 +82,7 @@ threat_intel:
   priority:
     value: 10.0
     level: critical
-    method: cir-risk/0.1
+    method: cir-risk/1.0
 
   signals:
     kev:

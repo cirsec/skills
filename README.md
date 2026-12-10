@@ -8,7 +8,7 @@ Each skill is a folder under `skills/` with a `SKILL.md` (YAML frontmatter + ins
 
 | Skill | What it does |
 | :- | :- |
-| [`cir`](skills/cir) | Read, write, validate, score and share [CIR](https://cirsec.org) security issue records, and build software compatible with the format. Ships the v0.5 spec, schema, examples and a reference helper (`scripts/cir.py`). |
+| [`cir`](skills/cir) | Read, write, validate, score and share [CIR](https://cirsec.org) security issue records, and build software compatible with the format. Ships the CIR 1.0.0 spec, schema, examples, scoring test vectors and a reference helper (`scripts/cir.py`). |
 | [`cirsec-baselines`](skills/cirsec-baselines) | Understand and use [CIRSEC Baselines](https://baselines.cirsec.org): hardening recommendations, security configuration assessments with findings and fixes, framework gap analysis (NIST, ANSSI, CISA, ATT&CK), tailoring, scan results, writing controls and building compatible scanners. Uses the public MCP server, with a stdlib fallback client (`scripts/baselines.py`). |
 
 ## Install

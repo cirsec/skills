@@ -5,7 +5,6 @@
 authorities:
   - code: "00"
     name: "CIR Project"
-    contact: ""
     scope: "Root authority, default issuer for public records"
 
   - code: "0MLAB"
